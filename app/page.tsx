@@ -1,65 +1,75 @@
-import Image from "next/image";
+// Importando os componentes que eu criei e os ícones
+import Header from "./components/Header";
+import ProductCard from "./components/ProductCard";
+import Footer from "./components/Footer";
+import { Product } from "./types/product";
+import { Headphones } from "lucide-react"; 
 
-export default function Home() {
+// Aqui é onde eu busco os dados da API. 
+// Usei async/await pra esperar a resposta antes de tentar listar os produtos.
+async function getProducts(): Promise<Product[]> {
+  // Pego só a categoria de eletrônicos pra ficar mais parecido com a Kabum
+  const resposta = await fetch('https://fakestoreapi.com/products/category/electronics');
+  
+  // Se der erro no processo ele ja mostra o erro
+  if (!resposta.ok) throw new Error('Falha ao buscar produtos');
+  
+  // Transformo o que veio da internet em um objeto que o JS entende
+  return resposta.json();
+}
+
+export default async function Home() {
+  // Chamo a função de busca e guardo o resultado na variável 'products'
+  const products = await getProducts(); 
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    // 'flex-col min-h-screen' garante que o rodapé fique sempre embaixo, mesmo com pouco conteúdo
+    <div className="flex flex-col min-h-screen bg-[#f2f3f4]">
+      
+      <Header />
+      <main className="flex-grow">
+        
+        {/*Busquei o código do fundo da img para usar de bg, afim de n deformar a imagem*/}
+        <div className="w-full bg-[#000228] mb-4">
+           {/* Centralizei o banner pra acompanhar o resto do site */}
+           <div className="max-w-[1200px] mx-auto px-4">
+              <img 
+                src="https://e3ba6e8732e83984.cdn.gocache.net/uploads/image/file/2785185/large_0aac808a47933929f736854af29bbd27.jpg" 
+                alt="Banner Kabum"
+                className="w-full rounded-b-xl"
+              />
+           </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Container principal que segura as ofertas e a grade de produtos */}
+        <div className="max-w-[1200px] mx-auto px-4 mt-8 pb-10">
+          
+          {/* Título com aquela barra laranja embaixo, clássico do estilo deles */}
+          <div className="flex items-center justify-between bg-white p-4 rounded-t-lg border-b-4 border-[#ff6500] mb-6">
+            <div className="flex items-center gap-3">
+               {/* Quadradinho do ícone com a cor da marca */}
+               <div className="bg-[#ff6500] p-2 rounded-sm text-white">
+                  <Headphones size={24} />
+               </div>
+               <div>
+                  <h2 className="text-xl font-black italic text-[#ff6500] uppercase">
+                    Ofertas do Dia
+                  </h2>
+               </div>
+            </div>
+          </div>
+
+          {/* Grid responsivo */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {/* Faço um loop no array de produtos e mando cada um pro componente ProductCard */}
+            {products.map((product: Product) => ( 
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

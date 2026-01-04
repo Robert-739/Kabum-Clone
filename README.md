@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+***KaBuM! Clone - Projeto de Estudo***
 
-## Getting Started
 
-First, run the development server:
+Este projeto foi desenvolvido com o objetivo de recriar a interface da KaBuM! para colocar em prática o aprendizado em Next.js e Tailwind CSS. O foco principal foi o desafio técnico de construir um e-commerce funcional que consome dados de uma API externa, tratando a responsividade e a tipagem com TypeScript.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Tecnologias utilizadas
+Para este projeto, escolhi uma stack moderna focada em performance e escalabilidade:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Next.js 15 (App Router):** Framework principal para estruturação das rotas e uso de Server Components para a busca de dados.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* **Tailwind CSS v4:** Utilizado para toda a estilização. A escolha se deu pela agilidade no desenvolvimento do layout e facilidade em lidar com design responsivo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **TypeScript:** Implementado para garantir a segurança dos dados. Criei interfaces para tipar os objetos que vêm da API, evitando erros de renderização.
 
-## Learn More
+* **Lucide React:** Biblioteca utilizada para os ícones funcionais no Header, Cards e Footer.
 
-To learn more about Next.js, take a look at the following resources:
+* **Integração com API e Tratamento de Dados:**
+O site consome dados reais da Fake Store API para simular uma vitrine de eletrônicos.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **Consumo de dados:** Utilizei a função fetch dentro de um componente assíncrono para buscar os produtos.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Formatação de Moeda:** Os valores da API foram convertidos para o padrão brasileiro (R$) através do método toLocaleString('pt-BR').
 
-## Deploy on Vercel
+* **Renderização Dinâmica:** A listagem é gerada automaticamente através do mapeamento do array de produtos recebido, garantindo que o layout se mantenha consistente independente da quantidade de itens.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Estrutura e Responsividade
+O design foi pensado para manter a identidade visual da marca original:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Identidade Visual:** Aplicação rigorosa da paleta de cores (azul e laranja) e tipografia pesada para títulos.
+
+* **Layout Adaptável:** O grid de produtos é responsivo, alternando entre 1 coluna em dispositivos móveis e até 4 colunas em telas desktop.
+
+* **Componentização:** O código foi dividido em componentes reutilizáveis como Header, Footer e ProductCard, facilitando a manutenção.
+
+Como rodar o projeto localmente
+1.  **Clone o repositório**:
+    
+    git clone [https://github.com/Robert-739/Kabum-Clone.git](https://github.com/Robert-739/Kabum-Clone.git)
+    
+2.  **Instale as dependências**:
+    
+    npm install
+    
+3.  **Inicie o servidor de desenvolvimento**:
+    
+    npm run dev
+    
+4.  **Acesse no navegador**: `http://localhost:3000`
