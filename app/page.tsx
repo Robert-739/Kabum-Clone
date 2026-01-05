@@ -2,8 +2,10 @@
 import Header from "./components/Header";
 import ProductCard from "./components/ProductCard";
 import Footer from "./components/Footer";
+import CardMenorComponent from "./components/CardMenor";
 import { Product } from "./types/product";
 import { Headphones } from "lucide-react"; 
+import { CardMenor } from "./types/cardmenor";
 
 // Aqui é onde eu busco os dados da API. 
 // Usei async/await pra esperar a resposta antes de tentar listar os produtos.
@@ -44,7 +46,7 @@ export default async function Home() {
         {/* Container principal que segura as ofertas e a grade de produtos */}
         <div className="max-w-[1200px] mx-auto px-4 mt-8 pb-10">
           
-          {/* Título com aquela barra laranja embaixo, clássico do estilo deles */}
+          {/* Título com aquela barra laranja embaixo */}
           <div className="flex items-center justify-between bg-white p-4 rounded-t-lg border-b-4 border-[#ff6500] mb-6">
             <div className="flex items-center gap-3">
                {/* Quadradinho do ícone com a cor da marca */}
