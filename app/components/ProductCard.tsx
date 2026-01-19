@@ -1,5 +1,7 @@
+"use client";
 import { Product } from "../types/product";
 import { ShoppingCart, Star } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 // Aqui eu defino que esse componente precisa receber um objeto 'product' pra funcionar
 interface ProductCardProps {
@@ -7,6 +9,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
   return (
     
     <div className="bg-white p-3 rounded flex flex-col relative border border-transparent hover:border-[#ff6500] hover:shadow-xl transition-all h-[450px]">
@@ -49,10 +52,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Botão de compra com o ícone de carrinho lateral */}
-      <button className="mt-4 w-full bg-[#ff6500] text-white flex items-center justify-center gap-2 py-2 rounded font-black text-xs hover:bg-[#e05a00] transition-all uppercase">
+      <button 
+        onClick={() => addToCart(product)} //
+        className="mt-4 w-full bg-[#ff6500] text-white flex items-center justify-center gap-2 py-2 rounded font-black text-xs hover:bg-[#e05a00] transition-all uppercase"
+      >
         <ShoppingCart size={16} />
         Comprar
       </button>
+    
     </div>
   );
 }
